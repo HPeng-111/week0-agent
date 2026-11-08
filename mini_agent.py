@@ -15,6 +15,7 @@ import random
 
 from dotenv import load_dotenv
 from openai import OpenAI
+from zoneinfo import ZoneInfo
 
 load_dotenv()
 
@@ -24,10 +25,20 @@ client = OpenAI(
 )
 MODEL = "deepseek-chat"
 
+CITY_ZONES = {
+    "北京": "Asia/Shanghai",
+    "上海": "Asia/Shanghai",
+    "纽约": "America/New_York",
+    "伦敦": "Europe/London",
+    "东京": "Asia/Tokyo",
+}
 
 # ---------- 1. 工具本体（真正干活的函数）----------
 def get_time(city: str = "北京") -> str:
-    now = datetime.datetime.now()
+    tz = CITY_ZONES.get(city)
+    if tz is None:
+        return f"不知道{city}在哪，目前只支持:{','.join(CITY_ZONES)}"
+    now = datetime.datetime.now(ZoneInfo(tz))
     return f"{city} 当前时间：{now:%Y-%m-%d %H:%M:%S}"
 
 
@@ -48,7 +59,7 @@ TOOLS = [
         "type": "function",
         "function": {
             "name": "get_time",
-            "description": "获取当前日期时间。用户问几点、今天几号时使用。",
+            "description": "获取某个城市的当前时间。支持北京、上海、纽约、伦敦、东京。用户问几点、今天几号时使用。",
             "parameters": {
                 "type": "object",
                 "properties": {"city": {"type": "string", "description": "城市名"}},
