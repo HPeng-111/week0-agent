@@ -1,11 +1,11 @@
 import random
 
 while True:
-    answer = random.randint(1,3)
+    answer = random.randint(1,10)
     count = 0
 
     while True:
-        guess = input("猜一个1-3的数字：")
+        guess = input("猜一个1-10的数字：")
         count = count + 1
         if int(guess) ==  answer:
             print(f"猜对了,你猜了{count}次。")

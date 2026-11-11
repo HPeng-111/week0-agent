@@ -1,25 +1,19 @@
-# week0-agent · 第一个能调用工具的 Agent
+# week0-agent · 从调 API 到能调用工具的 Agent
 
-> 一个 120 行的迷你 Agent：让大模型自己决定「要不要调用工具、调用哪个、传什么参数」，再根据工具返回的结果作答。
-> 支持多轮对话，最多 5 轮工具调用。技术栈：Python + DeepSeek `deepseek-chat` + OpenAI SDK（工具调用 / Function Calling）。
+> 一个零基础 4 天写出来的练手仓库：先跑通大模型 API，再让模型自己决定「要不要调用工具」，最后让程序上网取真实数据。
+> 技术栈：Python + DeepSeek `deepseek-chat` + OpenAI SDK（工具调用 / Function Calling）+ requests。
 
-## 它能做什么
+## 目录
 
-```
-你：现在几点？顺便算一下 123*45 等于多少
-Agent 思考中……
-  [工具] get_time({'city': '北京'}) -> 北京 当前时间：2026-11-07 19:04:44
-  [工具] calc({'expression': '123*45'}) -> 5535
-Agent：当前时间（北京）：2026-11-07 19:04:44，123 × 45 = 5535
-```
-
-三个工具：
-
-| 工具 | 作用 |
+| 文件 | 作用 |
 |---|---|
-| `get_time(city)` | 按城市返回真实时区时间（北京、上海、纽约、伦敦、东京；其他城市会明确告知不支持） |
-| `calc(expression)` | 计算四则运算表达式 |
-| `flip_coin()` | 抛硬币 |
+| `hello_llm.py` | 最小的一次大模型 API 调用（25 行，看懂它再往下） |
+| `mini_agent.py` | 会调用工具的 Agent 主程序（交互式，输入 `quit` 退出） |
+| `day2_guess.py` | 猜数字小游戏：`while` 循环、`random`、输入校验 |
+| `day3_todo.py` | 命令行待办清单：列表 + 字典、增删改查、越界保护 |
+| `day4_http.py` | 调 GitHub 公开接口，带状态码判断、超时和异常兜底 |
+| `requirements.txt` | 依赖清单 |
+| `.env.example` | key 模板，复制成 `.env` 使用（`.env` 已被 `.gitignore` 挡住，不会提交） |
 
 ## 快速开始（3 步）
 
@@ -39,9 +33,56 @@ notepad .env          # 写入 DEEPSEEK_API_KEY=sk-你的key
 python mini_agent.py
 ```
 
-没有 key 也可以先跑 `python hello_llm.py` 之外的代码看看结构（运行本身需要 key）。
+其中 `day2_guess.py`、`day3_todo.py`、`day4_http.py` 不需要 key，可以直接跑。
 
-## 它是怎么工作的（6 行）
+## 运行示例（真实终端输出）
+
+**大模型 Agent** `python mini_agent.py`
+
+```text
+你：现在几点？顺便算一下 123*45 等于多少
+Agent 思考中……
+  [工具] get_time({'city': '北京'}) -> 北京 当前时间：2026-11-07 19:04:44
+  [工具] calc({'expression': '123*45'}) -> 5535
+Agent：当前时间（北京）：2026-11-07 19:04:44，123 × 45 = 5535
+```
+
+**调公开接口** `python day4_http.py`
+
+```text
+HPeng-111 有 0 个粉丝 5 个仓库
+```
+
+**猜数字** `python day2_guess.py`
+
+```text
+猜一个1-10的数字：小了
+猜一个1-10的数字：小了
+猜一个1-10的数字：猜对了,你猜了3次。
+再玩一局吗？(y/n)
+```
+
+**命令行待办** `python day3_todo.py`
+
+```text
+> add 买牛奶
+[{'text': '买牛奶', 'done': False}]
+> add 写代码
+[{'text': '买牛奶', 'done': False}, {'text': '写代码', 'done': False}]
+> list
+1 [ ] 买牛奶
+2 [ ] 写代码
+> done 1
+第 1 条已完成
+> list
+1 [x] 买牛奶
+2 [ ] 写代码
+> del 2
+> list
+1 [x] 买牛奶
+```
+
+## Agent 是怎么工作的（6 行）
 
 ```
 用户提问
@@ -56,22 +97,22 @@ python mini_agent.py
 
 任何 Agent 框架（LangChain / LangGraph / CrewAI）底层跑的都是这个循环，只是外面包了状态管理、分支和重试。
 
-## 文件
+## 三个工具
 
-| 文件 | 作用 |
+| 工具 | 作用 |
 |---|---|
-| `hello_llm.py` | 最小的一次 API 调用（25 行，看懂它再往下） |
-| `mini_agent.py` | 会调用工具的 Agent 主程序（交互式，输入 `quit` 退出） |
-| `requirements.txt` | 依赖清单 |
-| `.env.example` | key 模板，复制成 `.env` 使用（`.env` 已被 `.gitignore` 挡住，不会提交） |
+| `get_time(city)` | 按城市返回真实时区时间（北京、上海、纽约、伦敦、东京；其他城市会明确告知不支持） |
+| `calc(expression)` | 计算四则运算表达式 |
+| `flip_coin()` | 抛硬币 |
 
 ## 已知限制（诚实说明）
 
 - 最多 5 轮工具调用，到上限直接返回「工具调用轮数超限」，没有降级策略。
 - `calc` 用 `eval` 求值（已禁用内置函数），只适合练手，不适合暴露给不可信输入。
-- 工具出错时统一返回错误字符串，模型可能不会自动重试。
+- `day3_todo.py` 的 `add` 之后会顺手打印一次原始列表，是练习期留下的调试输出。
+- `day4_http.py` 只演示了状态码、超时和异常兜底，没有做重试。
 - 没有自动测试，也没有评测集；通过率、耗时等数字暂缺。
-- 演示视频待补（计划在后续项目完成后统一录制）。
+- 本机若开着 GitHub 加速工具（如 Watt Toolkit），`requests` 需要 `pip-system-certs` 才能通过证书校验——已包含在 `requirements.txt` 里。
 
 ## 本地开发
 
