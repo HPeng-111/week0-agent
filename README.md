@@ -12,6 +12,7 @@
 | `day2_guess.py` | 猜数字小游戏：`while` 循环、`random`、输入校验 |
 | `day3_todo.py` | 命令行待办清单：列表 + 字典、增删改查、越界保护 |
 | `day4_http.py` | 调 GitHub 公开接口，带状态码判断、超时和异常兜底 |
+| `ca_bundle.pem` | 证书包（正常根证书 + 本机加速工具根证书），给 `day4_http.py` 用 |
 | `requirements.txt` | 依赖清单 |
 | `.env.example` | key 模板，复制成 `.env` 使用（`.env` 已被 `.gitignore` 挡住，不会提交） |
 
@@ -112,7 +113,7 @@ HPeng-111 有 0 个粉丝 5 个仓库
 - `day3_todo.py` 的 `add` 之后会顺手打印一次原始列表，是练习期留下的调试输出。
 - `day4_http.py` 只演示了状态码、超时和异常兜底，没有做重试。
 - 没有自动测试，也没有评测集；通过率、耗时等数字暂缺。
-- 本机若开着 GitHub 加速工具（如 Watt Toolkit），`requests` 需要 `pip-system-certs` 才能通过证书校验——已包含在 `requirements.txt` 里。
+- 本机若开着 GitHub 加速工具（如 Watt Toolkit / Steam++），它会用自签证书接管 `api.github.com`；`day4_http.py` 通过 `ca_bundle.pem`（正常根证书 + 本机加速工具的根证书）完成校验。没开加速工具时同一份文件也能用。
 
 ## 本地开发
 
