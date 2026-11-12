@@ -36,7 +36,7 @@ while True:
     if q.lower() in {"quit", "exit", "q"}:
         break
     if q == "/clear":
-        del(messages[1:])
+        del messages[1:]          # 只留 system，清掉对话历史（不能用 del messages，那会删掉变量本身）
         print("记忆已清空")
         continue
 
