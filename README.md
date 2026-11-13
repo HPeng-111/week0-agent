@@ -12,6 +12,7 @@
 | `day2_guess.py` | 猜数字小游戏：`while` 循环、`random`、输入校验 |
 | `day3_todo.py` | 命令行待办清单：列表 + 字典、增删改查、越界保护 |
 | `day4_http.py` | 调 GitHub 公开接口，带状态码判断、超时和异常兜底 |
+| `day7_chat_v1.py` | **命令行 AI 问答工具 v1**：流式输出 + 多轮记忆 + 历史存档 |
 | `ca_bundle.pem` | 证书包（正常根证书 + 本机加速工具根证书），给 `day4_http.py` 用 |
 | `requirements.txt` | 依赖清单 |
 | `.env.example` | key 模板，复制成 `.env` 使用（`.env` 已被 `.gitignore` 挡住，不会提交） |
@@ -37,6 +38,22 @@ python mini_agent.py
 其中 `day2_guess.py`、`day3_todo.py`、`day4_http.py` 不需要 key，可以直接跑。
 
 ## 运行示例（真实终端输出）
+
+**命令行问答工具 v1** `python day7_chat_v1.py`
+
+```text
+已读回1条历史
+已启动。输入 /clear 清空记忆，quit 退出。
+--------------------------------------------------
+
+你：用一句话解释什么是 RAG
+AI：RAG（检索增强生成）是让大模型先检索外部知识库、再基于检索结果生成回答的技术。
+
+你：quit
+
+再见。
+对话已存3条
+```
 
 **大模型 Agent** `python mini_agent.py`
 
