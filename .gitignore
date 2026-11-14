@@ -3,3 +3,4 @@
 __pycache__/
 *.pyc
 chat_log.json
+chat_log.json.bad

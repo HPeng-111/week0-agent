@@ -28,9 +28,20 @@ messages = [
 ]
 
 if os.path.exists(LOG):
-    with open(LOG, "r", encoding= "utf_8") as f:
-        messages = json.load(f)
-    print(f"已读回{len(messages)}条历史")
+    
+    try:
+        with open(LOG, "r", encoding= "utf_8") as f:
+            messages = json.load(f)
+            print(f"已读回{len(messages)}条历史")
+    except(json.JSONDecodeError):
+        print("json文件损坏，已备份，从头开始")
+        try:
+            os.replace(LOG,LOG+".bad")
+        except OSError as err:
+            print("备份失败：",err)
+        messages = [
+            {"role": "system", "content": "你是简洁的助手，用中文回答。"}
+        ]
 
 print("已启动。输入 /clear 清空记忆，quit 退出。")
 print("-" * 50)
@@ -70,6 +81,7 @@ while True:
         if delta:
             pieces.append(delta)
             print(delta, end="", flush=True)
+
     print()  # 换行
 
     answer = "".join(pieces)
@@ -78,5 +90,5 @@ while True:
 print("\n再见。")
 
 with open(LOG, "w", encoding ="utf_8") as f:
-    json.dump(messages,f,ensure_ascii= False,indent=2)
+    json.dump(messages, f, ensure_ascii=False, indent=2)
 print(f"对话已存{len(messages)}条")
