@@ -22,7 +22,7 @@ client = OpenAI(
 MODEL = "deepseek-chat"
 
 # ===== 你要改的就是这里 =====
-SYSTEM_PROMPT = """你是一个任务分类器,判断用户这句话属于哪类任务、有多急。}"""
+SYSTEM_PROMPT = """你是一个任务分类器,不作任何解释,只输出json,输出示例:{"topic": "工作|学习|生活", "urgency": 1-3 的整数}}"""
 # =========================
 
 CASES = [
