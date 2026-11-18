@@ -37,7 +37,7 @@ CITY_ZONES = {
 }
 
 
-def get_time(city: str = "北京") -> str:
+def get_time(city: str) -> str:
     tz = CITY_ZONES.get(city)
     if tz is None:
         return f"不支持 {city}，目前支持：{'、'.join(CITY_ZONES)}"
@@ -57,10 +57,14 @@ def flip_coin() -> str:
     return random.choice(["正面", "反面"])
 
 
-def get_weather(city: str) -> str:
+def get_weather(city: str,date: str) -> str:
     """假的：写死几组数据，不联网。"""
-    fake = {"北京": "晴，18℃，微风", "上海": "小雨，22℃，东风 3 级", "深圳": "多云，26℃"}
-    return fake.get(city, f"{city}：暂无数据（这是假数据接口）")
+    fake = {
+        "北京": {"今天": "晴，18℃，微风"},
+        "上海": {"今天":"小雨，22℃，东风 3 级"},
+        "深圳": {"今天":"多云，26℃"}
+        }
+    return fake.get(city,{}).get(date, f"{city}：暂无数据（这是假数据接口）")
 
 
 def read_note(name: str) -> str:
@@ -125,14 +129,18 @@ TOOLS = [
         "function": {
             "name": "get_weather",
             "description": (
-                "查天气"
+                "查询某个城市某天的天气（假数据，仅供演示，不要声称是实时数据）。"
+                "用户问天气、冷暖、要不要带伞时使用。"
+                "支持：北京、上海、深圳。"
+                "如果用户问的是明天或以后，不要调用本工具，直接告诉用户查不到未来天气。"
             ),
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "city": {"type": "string", "description": "城市名，中文"}
+                    "city": {"type": "string", "description": "城市名，中文"},
+                    "date": {"type": "string", "description": "日期，如 今天/明天；本工具只支持今天"}
                 },
-                "required": ["city"],
+                "required": ["city","date"],
             },
         },
     },
@@ -167,10 +175,10 @@ FUNCS = {
 # ================== 3. 五句话，看它选不选对 ==================
 
 DEMO_QUESTIONS = [
-    "现在纽约几点？",
+    "现在几点？",
     "算一下 88*3 等于多少",
     "帮我抛两次硬币",
-    "上海今天天气怎么样",
+    "明天上海要带伞吗",
     "帮我看看 my_note.txt 里写了什么",
 ]
 
