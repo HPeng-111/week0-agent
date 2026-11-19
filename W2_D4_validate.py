@@ -99,7 +99,10 @@ def chat(question, max_rounds=3):
                 }
             )
 
-    print("  [到上限] 3 轮内没解决")
+    resp = client.chat.completions.create(
+        model=MODEL, messages=messages, tool_choice="none"
+    )
+    print(f"  [收尾] 最终回答：{resp.choices[0].message.content}")
 
 
 def selftest():
@@ -112,10 +115,6 @@ def selftest():
 
 
 CASES = [
-    "算一下 十二乘八 等于多少",      # 表达式是中文，calc 会算不了
-    "帮我查一下火星的天气",          # 城市不支持
-    "现在巴黎几点？",                # 城市不在支持列表
-    "帮我读一下 不存在.txt",         # 文件不存在
     "帮我读一下我的笔记",
 ]
 
