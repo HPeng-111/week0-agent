@@ -17,6 +17,7 @@ from openai import OpenAI
 
 from tools import TOOLS
 from tools.runner import run_tool
+from config import LOG_DIR
 
 load_dotenv()   # 会向上查找 week0/code/.env
 
@@ -40,6 +41,18 @@ SYSTEM = (
     "4. 最终回答用中文，简洁，不要暴露工具名和 JSON。"
 )
 
+LOG_FILE = os.path.join(LOG_DIR, "agent.log")
+
+def mask(s):
+    """把 key 打码，只留前 6 位。"""
+    if not s:
+        return "(未配置)"
+    return s[:6] + "*" * 8
+
+def log(line):
+    ts = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    with open(LOG_FILE, "a", encoding="utf-8") as f:  # a = 追加，不是 w
+        f.write(f"[{ts}] {line}\n")
 
 def trim(messages, keep=KEEP_MESSAGES):
     if len(messages) <= keep + 1:
@@ -53,6 +66,9 @@ def trim(messages, keep=KEEP_MESSAGES):
 
 
 def chat_once(user_text, messages):
+
+    log(f"用户：{user_text}") 
+
     messages.append({"role": "user", "content": user_text})
 
     for r in range(1, MAX_TOOL_ROUNDS + 1):
@@ -84,6 +100,8 @@ def chat_once(user_text, messages):
             else:
                 out = run_tool(name, args)
 
+            log(f"工具：{name}({raw}) -> ok={out.get('ok')}")
+
             print(f"  [第 {r} 轮] {name}({raw}) -> {json.dumps(out, ensure_ascii=False)[:120]}")
             messages.append(
                 {
@@ -104,6 +122,8 @@ def main():
     messages = [{"role": "system", "content": SYSTEM}]
     print("三合一 Agent 已启动（日程 / 天气 / 新闻）。输入 /help 看命令。")
 
+    log(f"启动，key={mask(os.getenv('DEEPSEEK_API_KEY'))}")
+
     while True:
         try:
             text = input("\n你：").strip()
@@ -121,12 +141,21 @@ def main():
             print("历史已清空（system 保留）。")
             continue
         if text == "/help":
-            print("可用工具：添加任务 / 查任务 / 完成任务 / 删任务 / 查天气 / 看新闻")
-            print("命令：/clear 清空历史，/exit 退出")
+            print(
+                "功能以及示例：\n"
+                "  记事情 → 帮我记一下 明天下午三点开组会\n"
+                "  看日程 → 我有哪些任务\n"
+                "  完成任务 → 完成 3 号任务\n"
+                "  删任务 → 删掉 3 号\n"
+                "  查天气 → 北京今天天气怎么样\n"
+                "  看新闻 → 最近有什么新闻\n"    
+            )
+            print("命令：/help 帮助，/clear 清空聊天历史（日程保留在本地，不受影响），/exit 退出")
             continue
 
         messages = trim(messages)
         answer = chat_once(text, messages)
+        log(f"回答：{answer[:80]}")
         print(f"AI：{answer}")
         print(f"  [当前历史 {len(messages)} 条]")
 
