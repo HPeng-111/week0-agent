@@ -1,4 +1,4 @@
-"""W3-D3 · 新闻工具（RSS 解析，只用 requests + xml.etree，不装新库）
+"""W3-D3 · 2026-11-25 · 新闻工具（RSS 解析，只用 requests + xml.etree，不装新库）
 
 返回形状和前两个工具完全一致：
 成功 → {"ok": True,  "data": [{"title": ..., "link": ..., "date": ...}, ...]}

@@ -1,4 +1,4 @@
-"""W3 · 三合一 Agent（命令行）
+"""W3 · 三合一 Agent（命令行）｜2026-11-23 起建，11-26 组装，11-27 加日志 + /help
 
 运行：python agent.py
 命令：/help 帮助 ｜ /clear 清空历史 ｜ /exit 退出

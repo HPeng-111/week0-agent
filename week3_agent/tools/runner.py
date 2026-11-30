@@ -1,4 +1,4 @@
-"""W3-D4 · 统一校验层（dispatching + 兜底）
+"""W3-D4 · 2026-11-26 · 统一校验层（dispatching + 兜底）
 
 三个工具现在的返回已经有两种样子：
 - schedule / weather / news 自己就返回 {"ok": ...}  —— 直接放行

@@ -1,4 +1,4 @@
-"""W3-D6 · 把命令行 Agent 包成一个 HTTP 服务
+"""W3-D6 · 2026-11-29 · 把命令行 Agent 包成一个 HTTP 服务
 
 启动：
     uvicorn main:app --reload
