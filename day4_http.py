@@ -1,4 +1,4 @@
-"""D4 · 调 GitHub 公开接口，拿真实数据
+"""D4 · 2026-11-10 建，11-11 修（真实用户名 + 状态码 + 超时）· 调 GitHub 公开接口，拿真实数据
 运行：python day4_http.py
 
 说明：本机若开着 GitHub 加速工具（Watt Toolkit / Steam++），它会用自签证书

@@ -1,4 +1,4 @@
-"""第 0 周 · 第一个 API 调用
+"""第 0 周 · 2026-11-08 · 第一个 API 调用
 运行：python hello_llm.py
 """
 from ast import Not

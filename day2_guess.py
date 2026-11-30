@@ -1,3 +1,4 @@
+# 第 1 周 D2 · 2026-11-08 · 猜数字游戏（while 循环 + 输入校验 + randint）
 import random
 
 while True:

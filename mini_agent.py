@@ -1,4 +1,4 @@
-"""第 0 周 · mini Agent：会自己决定调用工具的助手
+"""第 0 周 · 2026-11-08 · mini Agent：会自己决定调用工具的助手
 运行：python mini_agent.py
 输入 quit 退出。
 

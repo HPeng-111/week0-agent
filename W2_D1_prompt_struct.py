@@ -1,4 +1,4 @@
-"""D1 · 结构化 Prompt：让模型稳定输出 JSON
+"""W2-D1 · 2026-11-16 · 结构化 Prompt：让模型稳定输出 JSON
 运行：python W2_D1_prompt_struct.py
 
 今天的任务：把这个脚本改到「5 句话全部 json.loads 成功」。

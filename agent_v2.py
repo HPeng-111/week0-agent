@@ -1,4 +1,4 @@
-"""W2-D5 · agent_v2：把工具、校验、重试、记忆拼成一个 Agent
+"""W2-D5 · 2026-11-20 · agent_v2：把工具、校验、重试、记忆拼成一个 Agent
 运行：python agent_v2.py
 命令：/clear 清空对话历史 ｜ /exit 退出
 

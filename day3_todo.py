@@ -1,3 +1,4 @@
+# 第 1 周 D3 · 2026-11-09 · 命令行待办清单（列表 + dict + 下标与序号的坑）
 todos = []
 while True:
     cmd = input("> ").strip()

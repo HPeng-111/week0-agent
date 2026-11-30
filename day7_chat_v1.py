@@ -1,4 +1,4 @@
-"""D7 · 命令行 AI 问答工具 v1
+"""D7 · 2026-11-13 建，11-14 回炉修（流式判空 + JSONDecodeError）· 命令行 AI 问答工具 v1
 运行：python day7_chat_v1.py
 输入 /clear 清空对话记忆，quit 退出。
 
