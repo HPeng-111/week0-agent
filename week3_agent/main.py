@@ -14,9 +14,11 @@
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
 
+from fastapi.openapi.docs import get_swagger_ui_html
+
 from agent import SYSTEM, chat_once
 
-app = FastAPI(title="三合一生活助手 API", version="0.1.0")
+app = FastAPI(title="三合一生活助手 API", version="0.1.0", docs_url=None)
 
 # session_id → messages，演示用，重启就清空
 SESSIONS = {}
@@ -47,3 +49,12 @@ def chat(body: ChatIn):
     )
     answer = chat_once(body.message, messages)
     return ChatOut(answer=answer, session_id=body.session_id, history=len(messages))
+
+@app.get("/docs", include_in_schema=False)
+def custom_docs():
+    return get_swagger_ui_html(
+        openapi_url=app.openapi_url,
+        title=app.title + " - API 文档",
+        swagger_js_url="https://registry.npmmirror.com/swagger-ui-dist/5.17.14/files/swagger-ui-bundle.js",
+        swagger_css_url="https://registry.npmmirror.com/swagger-ui-dist/5.17.14/files/swagger-ui.css",
+    )
