@@ -8,7 +8,7 @@
 import re
 
 MAX_CHARS = 400
-OVERLAP = 0
+OVERLAP = 50
 
 
 def split_blocks(text):
@@ -71,6 +71,24 @@ def split_long(block, limit):
         out.append(buf)
     return out
 
+def split_table(block, limit):
+    """超长表格按行拆成多个子表，每块都重复表头（前两行）。"""
+    lines = block.splitlines()
+    if len(lines) < 4:
+        return [block]
+    header, body = lines[:2], lines[2:]      # 表头行 + |---|---| 分隔行
+    head_len = len("\n".join(header)) + 1
+
+    out, cur, size = [], [], head_len
+    for line in body:
+        if size + len(line) + 1 > limit and cur:
+            out.append("\n".join(header + cur))
+            cur, size = [], head_len
+        cur.append(line)
+        size += len(line) + 1
+    if cur:
+        out.append("\n".join(header + cur))
+    return out
 
 def chunk(text, limit=MAX_CHARS, overlap=OVERLAP):
     """主函数：返回块列表。"""
@@ -90,7 +108,10 @@ def chunk(text, limit=MAX_CHARS, overlap=OVERLAP):
             if buf:
                 chunks.append(buf)
                 buf = ""
-            chunks.append(b)
+            if len(b) > limit:
+                chunks.extend(split_table(b, limit))
+            else:
+                chunks.append(b)
             continue
 
         # 普通段落：能塞就塞，塞不下就封块

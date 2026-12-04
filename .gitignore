@@ -8,3 +8,5 @@ chat_log.json.bad
 # W3 运行数据不进仓库
 week3_agent/data/*.json
 week3_agent/logs/*
+
+week4_rag/store.json
