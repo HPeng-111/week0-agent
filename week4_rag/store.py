@@ -10,7 +10,6 @@ import json
 import math
 import hashlib
 
-from charset_normalizer.utils import identify_sig_or_bom
 from dotenv import load_dotenv
 from openai import OpenAI
 
@@ -62,7 +61,9 @@ def build(force=False):
     pieces = chunk.chunk(text)
     print(f"建库：{len(pieces)} 块，开始算向量 ...")
     vecs = embed(pieces)
+
     assert len(vecs) == len(pieces), f"块数和向量数对不上：{len(pieces)} vs {len(vecs)}"
+
     store = [{"id": i, "text": p, "vec": v} for i, p, v in zip(range(len(pieces)), pieces, vecs)]
 
     with open(CACHE, "w", encoding="utf-8") as f:
