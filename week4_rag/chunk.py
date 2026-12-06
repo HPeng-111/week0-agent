@@ -73,6 +73,7 @@ def split_long(block, limit):
 
 def split_table(block, limit):
     """超长表格按行拆成多个子表，每块都重复表头（前两行）。"""
+    block = compact_table(block)
     lines = block.splitlines()
     if len(lines) < 4:
         return [block]
@@ -89,6 +90,21 @@ def split_table(block, limit):
     if cur:
         out.append("\n".join(header + cur))
     return out
+
+def compact_table(block):
+    """压短表格：每格去掉对齐用的空格（对检索没用，只是给人看的）。"""
+    out = []
+    for line in block.splitlines():
+        if not line.strip().startswith("|"):
+            out.append(line)
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        # 分隔行（每格只有 - 和 :）压成 ---，保留结构但去掉长度
+        if all(c and set(c) <= set("-:") for c in cells):
+            cells = ["---"] * len(cells)
+
+        out.append("| " + " | ".join(cells) + " |")
+    return "\n".join(out)
 
 def chunk(text, limit=MAX_CHARS, overlap=OVERLAP):
     """主函数：返回块列表。"""

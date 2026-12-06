@@ -9,6 +9,7 @@ import os
 import json
 import math
 import hashlib
+import re
 
 from dotenv import load_dotenv
 from openai import OpenAI
@@ -81,11 +82,16 @@ def cosine(a, b):
         return 0.0
     return dot / (na * nb)
 
+def kw_bonus(question, text, w=0.08):
+    """精确短语加分：问题里的「第 N 周」在块里出现，就加分。"""
+    keys = re.findall(r"第\s*\d+\s*周", question)
+    flat = text.replace(" ", "")
+    return w * sum(1 for k in keys if k.replace(" ", "") in flat)
 
 def search(store, question, k=3):
     """返回 [(块号, 分数, 块内容), ...]，按分数从高到低。"""
     qv = embed([question])[0]
-    scored = [(cosine(qv, item["vec"]), item["id"]) for item in store]
+    scored = [(cosine(qv, item["vec"])+ kw_bonus(question, item["text"]), item["id"]) for item in store]
     # ==== 这里你自己写 ====
     # 目标：按分数从高到低排序，取前 k 个
     # 提示：sorted(..., reverse=True)[:k]
