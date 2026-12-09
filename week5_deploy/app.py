@@ -29,6 +29,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse
 from openai import OpenAI
 from pydantic import BaseModel, Field
@@ -39,7 +40,8 @@ BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR.parent / ".env")
 
 # 简历资料：直接用 markdown 全文当知识库
-KB_PATH = Path("G:/DS-Bot/Workspace/learning/coze/resume-kb.md")
+# 必须用「脚本所在目录」拼路径，不能用本机绝对路径——否则部署到云端找不到文件
+KB_PATH = BASE_DIR / "resume-kb.md"
 
 client = OpenAI(
     api_key=os.getenv("DASHSCOPE_API_KEY"),
@@ -71,6 +73,17 @@ class ChatIn(BaseModel):
 
 
 app = FastAPI(title="简历问答助手")
+
+# CORS：允许任意来源调用 /chat
+# 为什么需要：阿里云 FC 默认域名会给响应强制加 content-disposition: attachment，
+# 浏览器地址栏直接打开会被当成附件下载。所以页面放到别处（GitHub Pages），
+# 由那边的 JS 跨域调这里的 /chat —— 跨域就必须显式声明允许来源。
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["POST", "GET", "OPTIONS"],
+    allow_headers=["*"],
+)
 
 
 PAGE = """<!doctype html>
@@ -147,10 +160,17 @@ q.addEventListener('keydown', function (e) { if (e.key === 'Enter') send(); });
 def index():
     """返回聊天页面。
 
+    必须显式写 Content-Disposition: inline。
+    否则阿里云 FC 的代理层会给响应加上 `attachment`，浏览器就把页面当文件下载，
+    而不是直接显示 —— 这是「打开链接却弹出下载框」的真正原因。
+
     返回：
-        HTML 字符串（FastAPI 会用 response_class 转成 text/html）
+        HTML 响应（text/html + inline）
     """
-    return PAGE
+    return HTMLResponse(
+        content=PAGE,
+        headers={"Content-Disposition": "inline"},
+    )
 
 
 @app.post("/chat")
@@ -171,3 +191,14 @@ def chat(body: ChatIn):
         temperature=0.3,
     )
     return {"answer": resp.choices[0].message.content}
+
+
+if __name__ == "__main__":
+    # 阿里云函数计算用「自定义运行时 + Web 函数」：
+    #   启动命令 `python3 main.py`，监听 0.0.0.0:9000
+    #   FC 可能通过 FC_SERVER_PORT 注入端口，有就用它，没有就用 9000
+    # 本机直接跑也可以：python app.py
+    import uvicorn
+
+    port = int(os.getenv("FC_SERVER_PORT", "9000"))
+    uvicorn.run(app, host="0.0.0.0", port=port, workers=1)

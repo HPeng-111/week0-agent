@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黄鹏 · 简历问答助手</title>
+<style>
+  body { font-family: system-ui, "Microsoft YaHei", sans-serif; margin: 0; padding: 16px; background: #f7f7f8; }
+  .wrap { max-width: 680px; margin: 0 auto; }
+  h1 { font-size: 18px; margin: 8px 0 4px; }
+  .hint { color: #888; font-size: 13px; margin-bottom: 14px; }
+  #log { background: #fff; border-radius: 12px; padding: 16px; min-height: 240px;
+         line-height: 1.7; font-size: 15px; white-space: pre-wrap; }
+  .row { display: flex; gap: 8px; margin-top: 12px; }
+  input { flex: 1; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 15px; }
+  button { padding: 12px 20px; border: 0; border-radius: 8px; background: #2563eb;
+           color: #fff; font-size: 15px; cursor: pointer; }
+  button:disabled { background: #9aa; cursor: default; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>黄鹏 · 智能体作品演示</h1>
+  <div class="hint">可以问：简单介绍下自己 / 做过哪些项目 / 你会 RAG 吗</div>
+  <div id="log"></div>
+  <div class="row">
+    <input id="q" placeholder="输入你的问题…" maxlength="500" autofocus>
+    <button id="send">发送</button>
+  </div>
+</div>
+<script>
+// 后端接口地址（阿里云 FC）。
+// 页面托管在 GitHub Pages，接口在 FC，两者不同域，所以后端开了 CORS。
+const API = 'https://resume-qa-olkzzcnmjv.cn-hangzhou.fcapp.run';
+
+const log = document.getElementById('log');
+const q = document.getElementById('q');
+const btn = document.getElementById('send');
+
+function add(who, text) {
+  log.textContent += '【' + who + '】' + text + '\n\n';
+  log.scrollTop = log.scrollHeight;
+}
+
+async function send() {
+  const text = q.value.trim();
+  if (!text) return;
+  q.value = '';
+  add('访客', text);
+  btn.disabled = true;
+  try {
+    const r = await fetch(API + '/chat', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({message: text}),
+    });
+    const data = await r.json();
+    add('助手', data.answer || ('出错：' + JSON.stringify(data)));
+  } catch (e) {
+    add('助手', '网络出错：' + e.message);
+  } finally {
+    btn.disabled = false;
+    q.focus();
+  }
+}
+
+btn.onclick = send;
+q.addEventListener('keydown', function (e) { if (e.key === 'Enter') send(); });
+</script>
+</body>
+</html>
