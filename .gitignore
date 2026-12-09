@@ -10,3 +10,6 @@ week3_agent/data/*.json
 week3_agent/logs/*
 
 week4_rag/store.json
+
+_pkg/
+resume-qa-fc.zip
