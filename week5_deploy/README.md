@@ -10,6 +10,9 @@ pinned: false
 
 # 简历问答助手
 
+> **操作手册**：[SKILL.md](../../../skills/resume-qa/SKILL.md)（适用场景 / 输入 / 步骤 / 验收 / 常见问题）
+> **线上地址**：https://hpeng-111.github.io/resume-qa/ （页面 GitHub Pages，接口腾讯云 SCF）
+
 一个可以直接对话的简历：访客不用登录、不用装任何东西，打开链接就能提问。
 
 ## 它是什么
