@@ -43,7 +43,7 @@ function add(who, text) {
   log.scrollTop = log.scrollHeight;
 }
 
-async function send() {
+/*async function send() {
   const text = q.value.trim();
   if (!text) return;
   q.value = '';
@@ -63,6 +63,38 @@ async function send() {
     btn.disabled = false;
     q.focus();
   }
+}*/
+
+async function send() {
+  const text = q.value.trim();
+  if (!text) return;
+  q.value = '';
+  add('访客', text);
+  btn.disabled = true;
+
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const r = await fetch(API + '/chat', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({message: text}),
+      });
+      const txt = await r.text();
+      const data = JSON.parse(txt);          // 非 JSON 会抛异常 → 进 catch
+      add('助手', data.answer || ('出错：' + txt));
+      break;
+    } catch (e) {
+      if (attempt < 2) {
+        add('助手', '服务正在启动，重试中…');
+        await new Promise(r => setTimeout(r, 1500));
+      } else {
+        add('助手', '网络出错：' + e.message);
+      }
+    }
+  }
+
+  btn.disabled = false;
+  q.focus();
 }
 
 btn.onclick = send;
