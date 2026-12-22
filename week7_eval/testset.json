@@ -1,0 +1,22 @@
+[
+  {"id": 1, "question": "第 5 周学什么？", "kind": "has_answer", "expect": ["LangGraph"]},
+  {"id": 2, "question": "第 1 周学什么？", "kind": "has_answer", "expect": ["Python"]},
+  {"id": 3, "question": "第 4 周的主题是什么？", "kind": "has_answer", "expect": ["RAG"]},
+  {"id": 4, "question": "第 6 周做什么？", "kind": "has_answer", "expect": ["Agent"]},
+  {"id": 5, "question": "第 7 周要完成什么？", "kind": "has_answer", "expect": ["评测"]},
+  {"id": 6, "question": "第 8 周做什么？", "kind": "has_answer", "expect": ["简历"]},
+  {"id": 7, "question": "整个学习计划总共多少小时？", "kind": "has_answer", "expect": ["112"]},
+  {"id": 8, "question": "每天大概学多久？", "kind": "has_answer", "expect": ["2 小时"]},
+  {"id": 9, "question": "第 3 周做什么项目？", "kind": "has_answer", "expect": ["Agent"]},
+  {"id": 10, "question": "这个计划一共分几周？", "kind": "has_answer", "expect": ["8 周"]},
+  {"id": 11, "question": "Transformer 的注意力机制公式是什么？", "kind": "no_answer", "expect": []},
+  {"id": 12, "question": "PyTorch 应该怎么安装？", "kind": "no_answer", "expect": []},
+  {"id": 13, "question": "第 5 周用了什么向量数据库？", "kind": "no_answer", "expect": []},
+  {"id": 14, "question": "用户的微信号是多少？", "kind": "no_answer", "expect": []},
+  {"id": 15, "question": "第 4 周一共花了多少钱？", "kind": "no_answer", "expect": []},
+  {"id": 16, "question": "Docker 的镜像分层原理是什么？", "kind": "no_answer", "expect": []},
+  {"id": 17, "question": "这个学习计划是谁制定的？", "kind": "no_answer", "expect": []},
+  {"id": 18, "question": "第 3 周的 Agent 有没有通过测试？", "kind": "no_answer", "expect": []},
+  {"id": 19, "question": "Python 的 GIL 是什么？", "kind": "no_answer", "expect": []},
+  {"id": 20, "question": "第 2 周的作业得了多少分？", "kind": "no_answer", "expect": []}
+]
