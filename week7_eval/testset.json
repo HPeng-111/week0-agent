@@ -18,5 +18,10 @@
   {"id": 17, "question": "这个学习计划是谁制定的？", "kind": "no_answer", "expect": []},
   {"id": 18, "question": "第 3 周的 Agent 有没有通过测试？", "kind": "no_answer", "expect": []},
   {"id": 19, "question": "Python 的 GIL 是什么？", "kind": "no_answer", "expect": []},
-  {"id": 20, "question": "第 2 周的作业得了多少分？", "kind": "no_answer", "expect": []}
+  {"id": 20, "question": "第 2 周的作业得了多少分？", "kind": "no_answer", "expect": []},
+  {"id": 21, "question": "学 LangGraph 是在第几周？", "kind": "has_answer", "expect": ["第 5 周"]},
+  {"id": 22, "question": "第 2 周和第 3 周的主题分别是什么？", "kind": "has_answer", "expect": ["Prompt", "Agent"]},
+  {"id": 23, "question": "这个学习计划每天几点开始学习？", "kind": "no_answer", "expect": []},
+  {"id": 24, "question": "哪一周是讲评测和部署的？", "kind": "has_answer", "expect": ["第 7 周"]},
+  {"id": 25, "question": "按这份计划，简历的主项目是什么？", "kind": "has_answer", "expect": ["LangGraph"]}
 ]
