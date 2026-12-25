@@ -1,4 +1,4 @@
-﻿"""W7-D2 · 评测脚本：跑 20 条测试集，出答对率 / 平均耗时 / 平均 token / 花费
+"""W7-D2 · 评测脚本：跑 20 条测试集，出答对率 / 平均耗时 / 平均 token / 花费
 
 【流程】
     testset.json（20 条） → 逐条跑 RAG → 按规则判对错 → 记录耗时与 token → 汇总
@@ -55,7 +55,7 @@ def ask(question: str):
     返回： (answer, 耗时秒, 输入 token, 输出 token)
     """
     db = store.build()
-    hits = store.search(db, question, k=3)
+    hits = store.search(db, question, k=5)   # k=3→5：修 [25] 检索没召回（24/25→25/25），token +54%
     prompt = rag.build_prompt(question, hits)
 
     t0 = time.time()
