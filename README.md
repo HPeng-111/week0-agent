@@ -3,6 +3,22 @@
 > 一个零基础 4 天写出来的练手仓库：先跑通大模型 API，再让模型自己决定「要不要调用工具」，最后让程序上网取真实数据。
 > 技术栈：Python + DeepSeek `deepseek-chat` + OpenAI SDK（工具调用 / Function Calling）+ requests。
 
+## 项目索引（8 周作品集）
+
+| 项目 | 一句话 | 技术栈 | 怎么跑 | 入口 |
+|---|---|---|---|---|
+| **week0-agent**（W1–W2） | 从第一个 API 调用到能调工具的 Agent：5 个工具 + 统一校验层 + 错误回填重试 + 记忆窗口 | Python · DeepSeek · Function Calling | `python agent_v2.py` | [本 README](#目录) |
+| **三合一 Agent**（W3） | 日程 / 天气 / 新闻三工具 + 统一 dispatch（FUNCS 表）+ FastAPI `/chat` | FastAPI · DeepSeek · HTTP/XML | `python week3_agent/agent.py` | [week3_agent/README.md](week3_agent/README.md) |
+| **RAG + 评测**（W4 / W7） | 手写 RAG 链路（切块→embedding→检索→生成）+ 25 条评测集 + 成本上限 | 百炼 embedding · DeepSeek · LangGraph | `python week7_eval/eval.py` | [week4_rag/README.md](week4_rag/README.md) · [week7_eval/README.md](week7_eval/README.md) |
+| **简历问答助手**（线上） | 手机打开就能问的简历问答页（免登录） | FastAPI · 通义千问 · 腾讯云 SCF · GitHub Pages | 点开链接就能用 | https://hpeng-111.github.io/resume-qa/ |
+
+**怎么证明它有效（W7 评测数字）**
+
+- 25 条测试集：14 条有答案 + 11 条无答案（测编不编）
+- 基线 20/20 → 加 5 条难题 **24/25** → 检索 k=3→5 → **25/25（100%）**
+- 平均 **0.7s** / **1295 token** / 单次约 **0.0029 元**
+- 缓存重复问题**省 50%**；改写开关被「验证门槛」判**负优化**（不使用）
+
 ## 目录
 
 | 文件 | 作用 |
