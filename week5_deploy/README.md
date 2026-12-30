@@ -13,6 +13,8 @@ pinned: false
 > **操作手册**：[SKILL.md](../../../skills/resume-qa/SKILL.md)（适用场景 / 输入 / 步骤 / 验收 / 常见问题）
 > **线上地址**：https://hpeng-111.github.io/resume-qa/ （页面 GitHub Pages，接口腾讯云 SCF）
 
+![线上页面：手机/无痕打开就能问](screenshots/01-online.png)
+
 ## 我的简历问答为什么云函数够用
 
 **背景**：简历问答已上线（页面 GitHub Pages + 接口腾讯云 SCF）。面试会问：为什么用云函数，不用常驻容器？
