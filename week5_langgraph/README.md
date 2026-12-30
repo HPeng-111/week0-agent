@@ -48,6 +48,10 @@ python W5_D5_conditional.py
 
 ## 两条路径的实测输出
 
+![路径一：分数够，直接生成](screenshots/01-conditional-pass.png)
+
+![路径二：分数低，改写两次后降级](screenshots/02-conditional-fallback.png)
+
 **路径一：分数够，不循环**
 
 ```
